@@ -1,0 +1,18 @@
+# Lokalne materiały
+/misc/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Lokalna baza i zmienne środowiskowe
+*.db
+*.sqlite3
+.env
