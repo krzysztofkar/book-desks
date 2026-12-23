@@ -44,5 +44,59 @@
         </div>
       </div>
     </div>
+
+    <!-- Sale  -->
+    <div class="col-lg-7">
+      <ul class="nav nav-tabs mb-3">
+        @for (room of deskService.rooms; track room.id) {
+          <li class="nav-item">
+            <button
+              class="nav-link"
+              [class.active]="selectedRoomId() === room.id"
+              (click)="selectedRoomId.set(room.id)"
+            >
+              {{ room.name }} ({{ room.desks.length }})
+            </button>
+          </li>
+        }
+      </ul>
+      <!-- Biurka (Bootstrap grid) -->
+      <div class="row g-3 mb-4">
+        @for (deskId of selectedRoom().desks; track deskId) {
+          @let occupant = deskService.getOccupant(deskId);
+          <div class="col-sm-6 col-md-4">
+            <div
+              class="card h-100"
+              [class.border-success]="!occupant"
+              [class.border-primary]="!!occupant"
+            >
+              <div class="card-body d-flex flex-column justify-content-between">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <strong>Biurko {{ deskId }}</strong>
+                  @if (occupant) {
+                    <span class="badge text-bg-primary">Zajęte</span>
+                  } @else {
+                    <span class="badge text-bg-success">Wolne</span>
+                  }
+                </div>
+
+                @if (occupant) {
+                  <div class="p-2 bg-light border rounded">
+                    <div class="fw-semibold small">{{ occupant.name }}</div>
+                    <div class="text-muted" style="font-size: 0.75rem">
+                      {{ occupant.department }}
+                    </div>
+                  </div>
+                } @else {
+                  <div class="text-muted small text-center my-auto">
+                    Brak przypisanej osoby
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
   </div>
 </div>
