@@ -9,8 +9,9 @@
 </nav>
 
 <div class="container" cdkDropListGroup>
+    <!-- Dashboard (Bootstrap Grid) -->
   <div class="row g-4">
-    <!-- Lista pracowników (grid) -->
+    <!-- Lista pracowników -->
     <div class="col-lg-5">
       <div class="card shadow-sm">
         <div class="card-header bg-white fw-semibold">
@@ -66,11 +67,14 @@
           </li>
         }
       </ul>
-      <!-- Biurka (Bootstrap grid) -->
-      <div class="row g-3 mb-4">
+      <!-- Biurka (CSS Grid) -->
+      <div
+        class="mb-4"
+        style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem"
+      >
         @for (deskId of selectedRoom().desks; track deskId) {
           @let occupant = deskService.getOccupant(deskId);
-          <div class="col-sm-6 col-md-4">
+          <div>
             <div
               cdkDropList
               [cdkDropListData]="deskId"
