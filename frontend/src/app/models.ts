@@ -3,8 +3,3 @@ export interface AuthUser {
   fullName: string;
   role: string;
 }
-
-export interface LoginResponse {
-  token: string;
-  user: AuthUser;
-}
