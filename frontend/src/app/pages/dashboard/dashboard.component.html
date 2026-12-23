@@ -8,12 +8,14 @@
   </div>
 </nav>
 
-<div class="container">
+<div class="container" cdkDropListGroup>
   <div class="row g-4">
     <!-- Lista pracowników (grid) -->
     <div class="col-lg-5">
       <div class="card shadow-sm">
-        <div class="card-header bg-white fw-semibold">Pracownicy</div>
+        <div class="card-header bg-white fw-semibold">
+          Pracownicy <span class="text-muted fw-normal small">(przeciągnij na biurko)</span>
+        </div>
         <div class="table-responsive">
           <table class="table table-hover align-middle mb-0">
             <thead class="table-light">
@@ -24,9 +26,13 @@
                 <th>Biurko</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody
+              cdkDropList
+              [cdkDropListSortingDisabled]="true"
+              [cdkDropListEnterPredicate]="blockDrop"
+            >
               @for (emp of deskService.employees(); track emp.id) {
-                <tr>
+                <tr cdkDrag [cdkDragData]="emp">
                   <td>{{ emp.id }}</td>
                   <td class="fw-medium">{{ emp.name }}</td>
                   <td>{{ emp.department }}</td>
@@ -66,6 +72,10 @@
           @let occupant = deskService.getOccupant(deskId);
           <div class="col-sm-6 col-md-4">
             <div
+              cdkDropList
+              [cdkDropListData]="deskId"
+              [cdkDropListEnterPredicate]="canDropOnDesk"
+              (cdkDropListDropped)="onDropOnDesk($event, deskId)"
               class="card h-100"
               [class.border-success]="!occupant"
               [class.border-primary]="!!occupant"
@@ -81,7 +91,7 @@
                 </div>
 
                 @if (occupant) {
-                  <div class="p-2 bg-light border rounded">
+                  <div cdkDrag [cdkDragData]="occupant" class="p-2 bg-light border rounded">
                     <div class="fw-semibold small">{{ occupant.name }}</div>
                     <div class="text-muted" style="font-size: 0.75rem">
                       {{ occupant.department }}
@@ -89,13 +99,22 @@
                   </div>
                 } @else {
                   <div class="text-muted small text-center my-auto">
-                    Brak przypisanej osoby
+                    Upuść pracownika tutaj
                   </div>
                 }
               </div>
             </div>
           </div>
         }
+      </div>
+
+      <!-- Zwalnianie miejsca -->
+      <div
+        cdkDropList
+        (cdkDropListDropped)="onDropRelease($event)"
+        class="border border-2 border-danger rounded bg-danger-subtle p-4 text-center text-danger fw-semibold"
+      >
+        Zwolnij biurko — przeciągnij osobę tutaj
       </div>
     </div>
   </div>

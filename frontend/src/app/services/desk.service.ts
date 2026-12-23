@@ -21,6 +21,14 @@ export class DeskService {
       .subscribe((list) => this.employees.set(list));
   }
 
+  assignDesk(employeeId: number, deskId: string | null): void {
+    this.http
+      .put<Employee>(`${API_URL}/employees/${employeeId}/desk`, { deskId })
+      .subscribe((updated) =>
+        this.employees.update((list) => list.map((e) => (e.id === updated.id ? updated : e)))
+      );
+  }
+
   getOccupant(deskId: string): Employee | undefined {
     return this.employees().find((e) => e.deskId === deskId);
   }
