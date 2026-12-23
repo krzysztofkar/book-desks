@@ -7,3 +7,42 @@
     <button class="btn btn-outline-light btn-sm" (click)="auth.logout()">Wyloguj</button>
   </div>
 </nav>
+
+<div class="container">
+  <div class="row g-4">
+    <!-- Lista pracowników (grid) -->
+    <div class="col-lg-5">
+      <div class="card shadow-sm">
+        <div class="card-header bg-white fw-semibold">Pracownicy</div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>ID</th>
+                <th>Imię i nazwisko</th>
+                <th>Dział</th>
+                <th>Biurko</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (emp of deskService.employees(); track emp.id) {
+                <tr>
+                  <td>{{ emp.id }}</td>
+                  <td class="fw-medium">{{ emp.name }}</td>
+                  <td>{{ emp.department }}</td>
+                  <td>
+                    @if (emp.deskId) {
+                      <span class="badge text-bg-primary">{{ emp.deskId }}</span>
+                    } @else {
+                      <span class="badge text-bg-secondary">brak</span>
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
